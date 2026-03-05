@@ -1,48 +1,218 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Meme Button</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Meme Soundboard</title>
+    <style>
+        /* Base Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
 
-<style>
-body{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    background:#111;
-    font-family:Arial;
-}
+        /* Animated Gradient Background */
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(-45deg, #2b1055, #7597de, #eb6b9d, #ee8c68);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #ffffff;
+        }
 
-button{
-    padding:30px 60px;
-    font-size:30px;
-    background:#ff3c3c;
-    color:white;
-    border:none;
-    border-radius:15px;
-    cursor:pointer;
-}
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-button:hover{
-    background:#ff0000;
-}
-</style>
+        /* Spacer to push card to center */
+        .spacer {
+            flex: 1;
+        }
 
+        /* Glassmorphism Card Layout */
+        .soundboard-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .soundboard-card h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .soundboard-card p {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+
+        /* 2x2 Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Modern Button Styles */
+        .sound-btn {
+            border: none;
+            border-radius: 20px;
+            padding: 35px 20px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .sound-btn span {
+            font-size: 2rem;
+        }
+
+        /* Bright Gradient Colors for Buttons */
+        .btn-1 {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+        }
+        .btn-2 {
+            background: linear-gradient(135deg, #4776E6 0%, #8E54E9 100%);
+        }
+        .btn-3 {
+            background: linear-gradient(135deg, #00B4DB 0%, #0083B0 100%);
+        }
+        .btn-4 {
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+        }
+
+        /* Smooth Hover & Click Animations */
+        .sound-btn:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            filter: brightness(1.1);
+        }
+
+        .sound-btn:active {
+            transform: translateY(2px) scale(0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            filter: brightness(0.9);
+        }
+
+        /* Footer */
+        footer {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .soundboard-card {
+                padding: 30px 20px;
+            }
+            .sound-btn {
+                padding: 25px 10px;
+                font-size: 1.1rem;
+            }
+            .sound-btn span {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<button onclick="playSound()">PRESS ME 😂</button>
+    <div class="spacer"></div>
 
-<audio id="meme">
-  <source src="meme.mp3" type="audio/mpeg">
-</audio>
+    <!-- Centered Card Layout -->
+    <div class="soundboard-card">
+        <h1>Meme Soundboard</h1>
+        <p>Tap a button to play a sound instantly!</p>
 
-<script>
-function playSound(){
-    document.getElementById("meme").play();
-}
-</script>
+        <!-- 2x2 Button Grid -->
+        <div class="grid-container">
+            <button class="sound-btn btn-1" onclick="playSound('audio1')">
+                <span>🔥</span> Meme 1
+            </button>
+            <button class="sound-btn btn-2" onclick="playSound('audio2')">
+                <span>😂</span> Meme 2
+            </button>
+            <button class="sound-btn btn-3" onclick="playSound('audio3')">
+                <span>💀</span> Meme 3
+            </button>
+            <button class="sound-btn btn-4" onclick="playSound('audio4')">
+                <span>🚨</span> Meme 4
+            </button>
+        </div>
+    </div>
 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-text">Made by Howrah ka Bisakto Maal</div>
+    </footer>
+
+    <!-- Audio Elements (Hidden) -->
+    <audio id="audio1" src="meme.mp3"></audio>
+    <audio id="audio2" src="meme1.mp3"></audio>
+    <audio id="audio3" src="meme2.mp3"></audio>
+    <audio id="audio4" src="meme3.mp3"></audio>
+
+    <!-- JavaScript for Audio Handling -->
+    <script>
+        function playSound(audioId) {
+            const audio = document.getElementById(audioId);
+            
+            if (audio) {
+                // Reset audio to the beginning so it replays instantly if spammed
+                audio.currentTime = 0;
+                
+                // Play the audio
+                audio.play().catch(error => {
+                    console.log("Audio playback failed. Please ensure the audio files exist in the same directory.", error);
+                });
+            }
+        }
+    </script>
 </body>
 </html>
