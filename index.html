@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Meme Button</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#111;
+    font-family:Arial;
+}
+
+button{
+    padding:30px 60px;
+    font-size:30px;
+    background:#ff3c3c;
+    color:white;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff0000;
+}
+</style>
+
+</head>
+
+<body>
+
+<button onclick="playSound()">PRESS ME 😂</button>
+
+<audio id="meme">
+  <source src="meme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playSound(){
+    document.getElementById("meme").play();
+}
+</script>
+
+</body>
+</html>
